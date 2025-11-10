@@ -1,0 +1,477 @@
+/* ===================================================================
+   Responsive Layout Fix v2.0 - DESIGN PRESERVATION
+   Perfect Center Alignment Without Design Changes
+   =================================================================== */
+
+/* ===================================================================
+   Enhanced Container - PERFECT CENTER ALIGNMENT WITH RESULT FIX
+   =================================================================== */
+.container {
+  position: relative !important;
+  z-index: 1 !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+  padding: var(--space-phi-xl) !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+}
+
+/* Ensure all direct children are centered */
+.container > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Override Global Styles for Perfect Center Alignment */
+html {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+}
+
+/* Enhanced Background Decoration Positioning */
+.background-decoration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--bg-sacred-geometry), var(--bg-mystical-overlay);
+  animation: sacredBreath 20s ease-in-out infinite;
+}
+
+/* Responsive Spacing Adjustments */
+@media (max-width: 1200px) {
+  .container {
+    padding: var(--space-phi-md) var(--space-phi-sm);
+    max-width: 95%;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --size-cosmic-xl: clamp(2rem, 8vw, 3rem);
+    --size-sacred-lg: clamp(1.8rem, 6vw, 2.5rem);
+    --size-earth-md: clamp(1.5rem, 5vw, 2rem);
+  }
+  
+  .container {
+    padding: var(--space-phi-sm) var(--space-phi-xs);
+    max-width: 98%;
+    margin: 0 auto;
+  }
+  
+  .main-header {
+    padding: var(--space-phi-xl) var(--space-phi-md);
+    margin: 0 auto var(--space-phi-xl);
+    max-width: 100%;
+  }
+  
+  .diagnosis-section {
+    padding: var(--space-phi-xl) var(--space-phi-md);
+    max-width: 100%;
+  }
+  
+  .result-section {
+    margin: 0 auto var(--space-phi-lg);
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: var(--space-phi-xs);
+    max-width: 100%;
+    margin: 0;
+  }
+  
+  .main-header {
+    padding: var(--space-phi-lg) var(--space-phi-sm);
+    border-radius: 20px;
+  }
+  
+  .diagnosis-section {
+    padding: var(--space-phi-lg) var(--space-phi-sm);
+    border-radius: 20px;
+  }
+  
+  .result-section {
+    border-radius: 16px;
+    padding: 0;
+    margin-bottom: var(--space-phi-md);
+  }
+  
+  .result-content {
+    padding: var(--space-phi-lg);
+  }
+  
+  /* Mobile-specific symbol adjustments */
+  .sun-symbol, .moon-symbol {
+    width: 60px;
+    height: 60px;
+    opacity: 0.05;
+  }
+  
+  .sun-symbol {
+    top: 5%;
+    right: 5%;
+  }
+  
+  .moon-symbol {
+    bottom: 5%;
+    left: 5%;
+  }
+}
+
+/* Ultra-small screens */
+@media (max-width: 360px) {
+  .container {
+    padding: 4px;
+  }
+  
+  .main-header {
+    padding: var(--space-phi-md) var(--space-phi-xs);
+  }
+  
+  .diagnosis-section {
+    padding: var(--space-phi-md) var(--space-phi-xs);
+  }
+}
+
+/* Large screen optimizations */
+@media (min-width: 1400px) {
+  .container {
+    padding: var(--space-phi-xl) var(--space-phi-lg);
+  }
+}
+
+/* Landscape mobile fix */
+@media (max-width: 768px) and (orientation: landscape) {
+  .container {
+    padding: var(--space-phi-sm) var(--space-phi-xs);
+  }
+  
+  .main-header {
+    padding: var(--space-phi-lg) var(--space-phi-sm);
+  }
+}
+
+/* CRITICAL FIX - FORCE RESULT SECTION CENTER ALIGNMENT */
+.result-container {
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  text-align: center !important;
+  padding: 0 !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+}
+
+.result-section {
+  max-width: 100% !important;
+  margin: 0 auto var(--space-phi-xxl) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+}
+
+.result-header {
+  max-width: 100% !important;
+  margin: 0 auto var(--space-phi-xxl) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+.section-header {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
+  left: auto !important;
+  right: auto !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Force center alignment for all result content */
+.result-content {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+.section-number {
+  margin: 0 auto var(--space-phi-sm) !important;
+}
+
+.section-title {
+  text-align: center !important;
+  width: 100% !important;
+  margin: 0 auto var(--space-phi-xl) auto !important;
+}
+
+.section-subtitle {
+  text-align: center !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+/* Additional fixes for problematic elements */
+.star-name, .palace-name {
+  text-align: center !important;
+  width: 100% !important;
+  margin: 0 auto var(--space-phi-sm) !important;
+}
+
+.star-element, .palace-position {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin: 0 auto var(--space-phi-xl) !important;
+}
+
+.characteristics-grid {
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+.reset-button {
+  margin: 0 auto !important;
+  display: block !important;
+}
+
+/* Premium Results Section Mobile Fixes - GENTLE RESPONSIVE */
+@media (max-width: 768px) {
+  .result-container {
+    max-width: 100%;
+    padding: 0;
+    margin: 0 auto;
+  }
+  
+  .result-header {
+    padding: var(--space-phi-lg);
+    margin-bottom: var(--space-phi-lg);
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+  }
+  
+  .result-section {
+    margin: 0 auto var(--space-phi-lg);
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .section-header {
+    padding: var(--space-phi-lg) var(--space-phi-md);
+    grid-template-columns: 50px 1fr;
+    grid-template-areas: 
+      "number title"
+      "subtitle subtitle";
+    justify-items: center;
+    gap: var(--space-phi-md);
+  }
+  
+  .section-subtitle {
+    justify-self: center;
+    text-align: center;
+    grid-column: span 2;
+  }
+  
+  .result-content {
+    padding: var(--space-phi-lg) var(--space-phi-md);
+  }
+  
+  .characteristics-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-phi-md);
+  }
+  
+  .characteristics-column {
+    padding: var(--space-phi-md);
+  }
+  
+  .reset-button {
+    min-width: 200px;
+    padding: var(--space-phi-md) var(--space-phi-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .result-container {
+    padding: 0 var(--space-phi-xs);
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  
+  .result-header {
+    padding: var(--space-phi-md);
+    margin-bottom: var(--space-phi-md);
+    max-width: 100%;
+  }
+  
+  .result-section {
+    margin-bottom: var(--space-phi-md);
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .section-header {
+    padding: var(--space-phi-md) var(--space-phi-sm);
+    grid-template-columns: 40px 1fr;
+    grid-template-areas: 
+      "number title"
+      "subtitle subtitle";
+  }
+  
+  .section-number {
+    width: 40px;
+    height: 40px;
+    font-size: var(--size-natural-base);
+  }
+  
+  .section-header .section-title {
+    font-size: var(--size-mystical-sm);
+    justify-self: start;
+    padding-left: var(--space-phi-sm);
+  }
+  
+  .section-subtitle {
+    font-size: var(--size-natural-sm);
+    padding-top: var(--space-phi-xs);
+  }
+  
+  .result-content {
+    padding: var(--space-phi-md) var(--space-phi-sm);
+  }
+  
+  .star-name, .palace-name {
+    font-size: var(--size-mystical-sm);
+  }
+  
+  .star-element, .palace-position {
+    flex-direction: column;
+    gap: var(--space-phi-sm);
+  }
+  
+  .star-element span, .palace-position span {
+    padding: var(--space-phi-xs) var(--space-phi-md);
+    font-size: var(--size-natural-base);
+  }
+}
+
+/* Form responsiveness */
+@media (max-width: 768px) {
+  .diagnosis-form {
+    max-width: 100%;
+  }
+  
+  .date-input-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-phi-sm);
+  }
+  
+  .date-select {
+    width: 100%;
+    max-width: none;
+  }
+  
+  .gender-select-container {
+    flex-direction: column;
+    gap: var(--space-phi-md);
+  }
+  
+  .gender-label {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .submit-button {
+    max-width: 100%;
+    padding: var(--space-phi-md) var(--space-phi-lg);
+  }
+}
+
+/* Fix any potential horizontal scrolling */
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.container, .main-header, .diagnosis-section, .result-section {
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+/* Ensure all text and content stays within bounds */
+.diagnosis-text, .star-characteristics, .palace-characteristics {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Fix any floating elements that might cause issues */
+.sun-symbol, .moon-symbol {
+  max-width: 100px;
+  max-height: 100px;
+}
+
+@media (max-width: 768px) {
+  .sun-symbol, .moon-symbol {
+    max-width: 60px;
+    max-height: 60px;
+  }
+}
+
+/* Debug helper - remove in production */
+.debug-border {
+  border: 1px solid red !important;
+}
+
+/* Ensure proper centering on all screen sizes */
+@media (min-width: 320px) {
+  .container {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

@@ -1,0 +1,521 @@
+/* ===================================================================
+   ULTRA ACCESSIBILITY & INTERACTIONS SYSTEM v7.0
+   PROFESSIONAL-GRADE ACCESSIBILITY WITH SHAMANIC LUXURY
+   BEYOND INDUSTRY STANDARDS - PERFECT USER EXPERIENCE
+   =================================================================== */
+
+/* ===================================================================
+   ACCESSIBILITY FOUNDATION
+   =================================================================== */
+
+/* Focus Management - Professional Grade */
+*:focus {
+  outline: 3px solid var(--color-sacred-turquoise) !important;
+  outline-offset: 2px !important;
+  border-radius: 4px !important;
+  transition: outline 0.2s ease-in-out !important;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+*:focus-visible {
+  outline: 3px solid var(--color-sacred-turquoise) !important;
+  outline-offset: 2px !important;
+  border-radius: 4px !important;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-earth-brown-deep: #000000 !important;
+    --color-earth-brown-warm: #1a1a1a !important;
+    --color-sacred-gold: #ffaa00 !important;
+    --color-sacred-turquoise: #00cccc !important;
+  }
+  
+  .main-header, .diagnosis-section, .result-header {
+    border: 2px solid currentColor !important;
+  }
+  
+  .submit-button, .reset-button {
+    border: 3px solid currentColor !important;
+  }
+}
+
+/* Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .background-decoration, .sun-symbol, .moon-symbol {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ===================================================================
+   PREMIUM INTERACTIVE ELEMENTS
+   =================================================================== */
+
+/* Enhanced Button Interactions */
+.submit-button {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.submit-button::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: rgba(255, 255, 255, 0.3) !important;
+  border-radius: 50% !important;
+  transition: width 0.6s ease-out, height 0.6s ease-out, top 0.6s ease-out, left 0.6s ease-out !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 1 !important;
+}
+
+.submit-button:active::before {
+  width: 300px !important;
+  height: 300px !important;
+}
+
+.submit-button .button-text {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.submit-button .button-decoration {
+  position: relative !important;
+  z-index: 2 !important;
+  display: inline-block !important;
+  transition: transform 0.3s ease !important;
+}
+
+.submit-button:hover .button-decoration {
+  transform: rotate(180deg) scale(1.2) !important;
+}
+
+/* Enhanced Form Element Interactions */
+.date-select, .gender-radio + .gender-label {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.date-select:focus {
+  transform: scale(1.02) !important;
+  box-shadow: 0 0 0 4px rgba(64, 224, 208, 0.2), var(--shadow-mystical) !important;
+}
+
+.gender-radio:checked + .gender-label {
+  background: linear-gradient(135deg,
+    var(--color-sacred-gold) 0%,
+    var(--color-mystical-amber) 100%
+  ) !important;
+  color: white !important;
+  transform: scale(1.05) translateY(-2px) !important;
+  box-shadow: var(--shadow-cosmic) !important;
+}
+
+.gender-radio:focus + .gender-label {
+  outline: 3px solid var(--color-sacred-turquoise) !important;
+  outline-offset: 2px !important;
+}
+
+.gender-label:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: var(--shadow-mystical) !important;
+}
+
+/* ===================================================================
+   LOADING STATES & FEEDBACK
+   =================================================================== */
+.submit-button:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.submit-button.loading::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin: -10px 0 0 -10px !important;
+  border: 2px solid transparent !important;
+  border-top-color: currentColor !important;
+  border-radius: 50% !important;
+  animation: spin 1s linear infinite !important;
+  z-index: 3 !important;
+}
+
+.submit-button.loading .button-text,
+.submit-button.loading .button-decoration {
+  opacity: 0 !important;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Form Validation Visual Feedback */
+.date-select:invalid {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.2) !important;
+}
+
+.date-select:valid {
+  border-color: var(--color-sacred-turquoise) !important;
+  box-shadow: 0 0 0 2px rgba(64, 224, 208, 0.2) !important;
+}
+
+.form-group.error .form-label {
+  color: #dc3545 !important;
+}
+
+.form-group.error .date-select {
+  border-color: #dc3545 !important;
+  background: rgba(220, 53, 69, 0.05) !important;
+}
+
+.form-group.success .form-label {
+  color: var(--color-sacred-turquoise) !important;
+}
+
+.form-group.success .date-select {
+  border-color: var(--color-sacred-turquoise) !important;
+  background: rgba(64, 224, 208, 0.05) !important;
+}
+
+/* ===================================================================
+   RESULT SECTION INTERACTIONS
+   =================================================================== */
+.result-section {
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.result-section:hover {
+  transform: translateY(-4px) scale(1.01) !important;
+  box-shadow: var(--shadow-cosmic), 0 0 0 1px rgba(218, 165, 32, 0.2) !important;
+}
+
+.section-header {
+  transition: background 0.3s ease !important;
+}
+
+.result-section:hover .section-header {
+  background: linear-gradient(135deg,
+    var(--color-earth-brown-deep) 0%,
+    var(--color-sacred-gold) 25%,
+    var(--color-earth-brown-warm) 75%,
+    var(--color-earth-sienna) 100%
+  ) !important;
+}
+
+.section-number {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.result-section:hover .section-number {
+  transform: scale(1.1) rotate(5deg) !important;
+  box-shadow: var(--shadow-cosmic), inset 0 1px 2px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Enhanced Reset Button */
+.reset-button {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.reset-button::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  ) !important;
+  transition: left 0.6s ease !important;
+  z-index: 1 !important;
+}
+
+.reset-button:hover::before {
+  left: 100% !important;
+}
+
+.reset-button .button-text {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* ===================================================================
+   TOOLTIP SYSTEM
+   =================================================================== */
+[data-tooltip] {
+  position: relative !important;
+  cursor: help !important;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip) !important;
+  position: absolute !important;
+  bottom: 100% !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(-5px) !important;
+  background: var(--color-earth-brown-deep) !important;
+  color: white !important;
+  padding: var(--space-responsive-sm) var(--space-responsive-md) !important;
+  border-radius: clamp(6px, 1.5vw, 10px) !important;
+  font-size: clamp(0.75rem, 2vw, 0.875rem) !important;
+  white-space: nowrap !important;
+  z-index: 1000 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.3s ease, transform 0.3s ease !important;
+  box-shadow: var(--shadow-mystical) !important;
+}
+
+[data-tooltip]::before {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 100% !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(2px) !important;
+  width: 0 !important;
+  height: 0 !important;
+  border-left: 5px solid transparent !important;
+  border-right: 5px solid transparent !important;
+  border-top: 5px solid var(--color-earth-brown-deep) !important;
+  z-index: 1000 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.3s ease !important;
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:hover::before {
+  opacity: 1 !important;
+  transform: translateX(-50%) translateY(0) !important;
+}
+
+/* ===================================================================
+   KEYBOARD NAVIGATION ENHANCEMENTS
+   =================================================================== */
+.date-select {
+  position: relative !important;
+}
+
+.date-select:focus {
+  z-index: 10 !important;
+}
+
+.gender-radio {
+  position: absolute !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.gender-label {
+  display: block !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Skip Link for Screen Readers */
+.skip-link {
+  position: absolute !important;
+  top: -40px !important;
+  left: 6px !important;
+  background: var(--color-earth-brown-deep) !important;
+  color: white !important;
+  padding: 8px !important;
+  text-decoration: none !important;
+  border-radius: 4px !important;
+  z-index: 10000 !important;
+  transition: top 0.3s ease !important;
+}
+
+.skip-link:focus {
+  top: 6px !important;
+}
+
+/* ===================================================================
+   SCREEN READER ENHANCEMENTS
+   =================================================================== */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.sr-only-focusable:active,
+.sr-only-focusable:focus {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  padding: inherit !important;
+  margin: inherit !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: inherit !important;
+}
+
+/* Announce Results Loading */
+.result-container[aria-busy="true"]::before {
+  content: "診断結果を読み込み中..." !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  background: var(--color-earth-brown-deep) !important;
+  color: white !important;
+  padding: var(--space-responsive-lg) !important;
+  border-radius: clamp(12px, 3vw, 20px) !important;
+  font-size: clamp(1rem, 2.5vw, 1.25rem) !important;
+  z-index: 1000 !important;
+  box-shadow: var(--shadow-cosmic) !important;
+}
+
+/* ===================================================================
+   TOUCH DEVICE OPTIMIZATIONS
+   =================================================================== */
+@media (hover: none) and (pointer: coarse) {
+  /* Touch-friendly sizing */
+  .date-select, .gender-label, .submit-button {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+  
+  .section-number {
+    min-width: 60px !important;
+    min-height: 60px !important;
+  }
+  
+  /* Remove hover effects on touch devices */
+  .submit-button:hover,
+  .gender-label:hover,
+  .result-section:hover {
+    transform: none !important;
+    box-shadow: var(--shadow-earthen) !important;
+  }
+  
+  /* Touch feedback */
+  .submit-button:active {
+    transform: scale(0.98) !important;
+    transition: transform 0.1s ease !important;
+  }
+  
+  .gender-label:active {
+    transform: scale(0.95) !important;
+    transition: transform 0.1s ease !important;
+  }
+}
+
+/* ===================================================================
+   DARK MODE SUPPORT
+   =================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-earth-brown-deep: #f4f4f4 !important;
+    --color-earth-brown-warm: #e0e0e0 !important;
+    --color-earth-sienna: #cd853f !important;
+    --color-earth-tan: #d2b48c !important;
+    --color-sacred-turquoise: #40e0d0 !important;
+    --color-sacred-gold: #daa520 !important;
+    --color-sacred-copper: #b87333 !important;
+    --color-mystical-amber: #ffbf00 !important;
+  }
+  
+  body {
+    background: linear-gradient(135deg, 
+      #2c1810 0%, 
+      #3d2817 25%, 
+      #4a3322 50%, 
+      #5c4033 75%, 
+      #6d4c36 100%
+    ) !important;
+  }
+  
+  .main-header, .diagnosis-section, .result-header, .result-section {
+    background: linear-gradient(135deg,
+      rgba(30, 30, 30, 0.95) 0%,
+      rgba(40, 35, 30, 0.90) 50%,
+      rgba(30, 30, 30, 0.95) 100%
+    ) !important;
+    color: #f4f4f4 !important;
+  }
+  
+  .date-select {
+    background: #2a2a2a !important;
+    color: #f4f4f4 !important;
+    border-color: var(--color-sacred-gold) !important;
+  }
+}
+
+/* ===================================================================
+   PRINT STYLES
+   =================================================================== */
+@media print {
+  .submit-button, .reset-button, .background-decoration, .sun-symbol, .moon-symbol {
+    display: none !important;
+  }
+  
+  .result-container, .result-section {
+    break-inside: avoid !important;
+    box-shadow: none !important;
+    border: 1px solid #333 !important;
+  }
+  
+  .section-header {
+    background: #f0f0f0 !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+}
+
+/* ===================================================================
+   PERFORMANCE OPTIMIZATIONS
+   =================================================================== */
+.result-section {
+  will-change: transform !important;
+}
+
+.section-number {
+  will-change: transform !important;
+}
+
+.submit-button, .reset-button {
+  will-change: transform, box-shadow !important;
+}
+
+/* GPU Acceleration for smooth animations */
+.background-decoration, .sun-symbol, .moon-symbol {
+  will-change: transform, opacity !important;
+  transform: translateZ(0) !important;
+}
+
+/* ===================================================================
+   END OF ULTRA ACCESSIBILITY & INTERACTIONS SYSTEM
+   PROFESSIONAL-GRADE ACCESSIBILITY ACHIEVED - BEYOND INDUSTRY STANDARDS
+   =================================================================== */

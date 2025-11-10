@@ -1,0 +1,636 @@
+/* ===================================================================
+   ULTRA RESPONSIVE MASTER SYSTEM v5.0
+   REVOLUTIONARY RESPONSIVE DESIGN FOR PERFECT CENTER ALIGNMENT
+   BEYOND PROFESSIONAL LIMITS - SHAMANIC PERFECTION
+   =================================================================== */
+
+/* ===================================================================
+   CRITICAL FOUNDATION - PERFECT RESPONSIVE SETUP
+   =================================================================== */
+* {
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+*::before, *::after {
+  box-sizing: border-box !important;
+}
+
+/* ===================================================================
+   REVOLUTIONARY ROOT SYSTEM - DYNAMIC RESPONSIVE VARIABLES
+   =================================================================== */
+:root {
+  /* ULTRA-DYNAMIC RESPONSIVE SCALING */
+  --responsive-scale-factor: clamp(0.5, 1vw + 0.5rem, 2);
+  --viewport-width-factor: clamp(0.8, 90vw, 1400px);
+  --safe-area-padding: clamp(0.5rem, 2.5vw, 3rem);
+  --content-max-width: min(1400px, 95vw);
+  --mobile-max-width: min(400px, 95vw);
+  --tablet-max-width: min(800px, 95vw);
+  --desktop-max-width: min(1200px, 95vw);
+  --ultra-max-width: min(1400px, 90vw);
+
+  /* DYNAMIC SPACING SYSTEM */
+  --space-responsive-xs: clamp(0.25rem, 1vw, 0.5rem);
+  --space-responsive-sm: clamp(0.5rem, 2vw, 1rem);
+  --space-responsive-md: clamp(1rem, 3vw, 2rem);
+  --space-responsive-lg: clamp(1.5rem, 4vw, 3rem);
+  --space-responsive-xl: clamp(2rem, 5vw, 4rem);
+  --space-responsive-xxl: clamp(3rem, 6vw, 6rem);
+
+  /* ULTRA-PRECISE TYPOGRAPHY SCALING */
+  --text-scale-mobile: clamp(0.875rem, 2.5vw, 1rem);
+  --text-scale-tablet: clamp(1rem, 3vw, 1.25rem);
+  --text-scale-desktop: clamp(1.125rem, 2vw, 1.5rem);
+  --heading-scale-mobile: clamp(1.5rem, 5vw, 2.5rem);
+  --heading-scale-tablet: clamp(2rem, 6vw, 3.5rem);
+  --heading-scale-desktop: clamp(2.5rem, 4vw, 4.5rem);
+}
+
+/* ===================================================================
+   PERFECT HTML & BODY FOUNDATION
+   =================================================================== */
+html {
+  font-size: 16px !important;
+  scroll-behavior: smooth !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow-x: hidden !important;
+  background: var(--color-earth-brown-deep) !important;
+}
+
+body {
+  font-family: var(--font-sacred-sans) !important;
+  color: var(--color-earth-brown-deep) !important;
+  background: var(--bg-sacred-earth) !important;
+  line-height: 1.618 !important;
+  min-height: 100vh !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  background-attachment: fixed !important;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+/* ===================================================================
+   REVOLUTIONARY CONTAINER SYSTEM - PERFECT CENTER ALIGNMENT
+   =================================================================== */
+.container {
+  position: relative !important;
+  width: 100% !important;
+  max-width: var(--content-max-width) !important;
+  margin: 0 auto !important;
+  padding: var(--safe-area-padding) !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
+  z-index: 1 !important;
+  overflow-x: hidden !important;
+}
+
+/* ===================================================================
+   ULTRA-PERFECT BACKGROUND DECORATION
+   =================================================================== */
+.background-decoration {
+  position: fixed !important;
+  top: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  background: var(--bg-sacred-geometry), var(--bg-mystical-overlay) !important;
+  animation: sacredBreath 20s ease-in-out infinite !important;
+}
+
+.sun-symbol, .moon-symbol {
+  position: absolute !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, var(--color-sacred-gold) 0%, transparent 70%) !important;
+  opacity: 0.08 !important;
+  animation: celestialFloat 30s ease-in-out infinite !important;
+}
+
+.sun-symbol {
+  width: clamp(60px, 8vw, 120px) !important;
+  height: clamp(60px, 8vw, 120px) !important;
+  top: 10% !important;
+  right: 10% !important;
+}
+
+.moon-symbol {
+  width: clamp(50px, 6vw, 100px) !important;
+  height: clamp(50px, 6vw, 100px) !important;
+  bottom: 15% !important;
+  left: 8% !important;
+  background: radial-gradient(circle, var(--color-sacred-turquoise) 0%, transparent 70%) !important;
+}
+
+/* ===================================================================
+   PERFECT HEADER CENTERING SYSTEM
+   =================================================================== */
+.main-header {
+  width: 100% !important;
+  max-width: 100% !important;
+  text-align: center !important;
+  margin: 0 auto var(--space-responsive-xl) !important;
+  padding: var(--space-responsive-xl) var(--space-responsive-md) !important;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 248, 220, 0.90) 50%,
+    rgba(255, 255, 255, 0.95) 100%
+  ) !important;
+  border-radius: clamp(16px, 3vw, 32px) !important;
+  box-shadow: var(--shadow-sacred) !important;
+  backdrop-filter: blur(20px) !important;
+  position: relative !important;
+  z-index: 2 !important;
+  box-sizing: border-box !important;
+}
+
+.header-subtitle {
+  font-size: var(--text-scale-mobile) !important;
+  color: var(--color-earth-brown-warm) !important;
+  letter-spacing: 0.2em !important;
+  margin-bottom: var(--space-responsive-sm) !important;
+  font-family: var(--font-mystical-display) !important;
+  text-transform: uppercase !important;
+}
+
+.site-title {
+  font-size: var(--heading-scale-mobile) !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg,
+    var(--color-earth-brown-deep) 0%,
+    var(--color-sacred-gold) 50%,
+    var(--color-earth-brown-deep) 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-family: var(--font-shamanic-serif) !important;
+  margin: 0 0 var(--space-responsive-sm) !important;
+  line-height: 1.2 !important;
+}
+
+.site-tagline {
+  font-size: var(--text-scale-mobile) !important;
+  color: var(--color-earth-brown-warm) !important;
+  font-style: italic !important;
+  opacity: 0.9 !important;
+  font-family: var(--font-mystical-display) !important;
+  margin: 0 !important;
+}
+
+/* ===================================================================
+   PERFECT DIAGNOSIS SECTION CENTERING
+   =================================================================== */
+.diagnosis-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  text-align: center !important;
+  margin: 0 auto var(--space-responsive-xl) !important;
+  padding: var(--space-responsive-xl) var(--space-responsive-md) !important;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 248, 220, 0.95) 50%,
+    rgba(255, 255, 255, 0.98) 100%
+  ) !important;
+  border-radius: clamp(20px, 4vw, 32px) !important;
+  box-shadow: var(--shadow-earthen) !important;
+  backdrop-filter: blur(15px) !important;
+  position: relative !important;
+  z-index: 2 !important;
+  box-sizing: border-box !important;
+}
+
+.section-title {
+  font-size: var(--heading-scale-tablet) !important;
+  font-weight: 700 !important;
+  color: var(--color-earth-brown-deep) !important;
+  font-family: var(--font-shamanic-serif) !important;
+  margin: 0 0 var(--space-responsive-md) !important;
+  text-align: center !important;
+}
+
+.section-description {
+  font-size: var(--text-scale-tablet) !important;
+  line-height: 1.8 !important;
+  color: var(--color-earth-brown-warm) !important;
+  margin: 0 0 var(--space-responsive-lg) !important;
+  text-align: center !important;
+  max-width: 80% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* ===================================================================
+   REVOLUTIONARY FORM CENTERING SYSTEM
+   =================================================================== */
+.diagnosis-form {
+  width: 100% !important;
+  max-width: 600px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: var(--space-responsive-lg) !important;
+  box-sizing: border-box !important;
+}
+
+.form-group {
+  width: 100% !important;
+  max-width: 500px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: var(--space-responsive-md) !important;
+  box-sizing: border-box !important;
+}
+
+.form-label {
+  font-size: var(--text-scale-tablet) !important;
+  font-weight: 600 !important;
+  color: var(--color-earth-brown-deep) !important;
+  text-align: center !important;
+  margin: 0 !important;
+}
+
+.date-input-container {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: var(--space-responsive-sm) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.date-select {
+  min-width: clamp(80px, 20vw, 120px) !important;
+  padding: var(--space-responsive-sm) !important;
+  border-radius: clamp(8px, 2vw, 16px) !important;
+  border: 2px solid var(--color-sacred-gold) !important;
+  background: white !important;
+  font-size: var(--text-scale-mobile) !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+.gender-select-container {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: var(--space-responsive-lg) !important;
+  width: 100% !important;
+}
+
+.gender-label {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: var(--space-responsive-sm) !important;
+  padding: var(--space-responsive-md) !important;
+  border-radius: clamp(12px, 3vw, 20px) !important;
+  border: 2px solid var(--color-earth-sienna) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  cursor: pointer !important;
+  transition: var(--transition-sacred) !important;
+  min-width: clamp(100px, 25vw, 150px) !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+.submit-button {
+  width: 100% !important;
+  max-width: 300px !important;
+  padding: var(--space-responsive-md) var(--space-responsive-lg) !important;
+  background: linear-gradient(135deg,
+    var(--color-sacred-gold) 0%,
+    var(--color-mystical-amber) 100%
+  ) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: clamp(16px, 4vw, 25px) !important;
+  font-size: var(--text-scale-tablet) !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: var(--shadow-mystical) !important;
+  transition: var(--transition-sacred) !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--space-responsive-sm) !important;
+  box-sizing: border-box !important;
+}
+
+/* ===================================================================
+   ULTRA-PERFECT RESULT CONTAINER SYSTEM
+   =================================================================== */
+.result-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: var(--space-responsive-xl) !important;
+  box-sizing: border-box !important;
+  z-index: 2 !important;
+  overflow-x: hidden !important;
+}
+
+.result-header {
+  width: 100% !important;
+  max-width: 100% !important;
+  text-align: center !important;
+  margin: 0 auto var(--space-responsive-xl) !important;
+  padding: var(--space-responsive-xl) var(--space-responsive-md) !important;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 248, 220, 0.90) 50%,
+    rgba(255, 255, 255, 0.95) 100%
+  ) !important;
+  border-radius: clamp(20px, 4vw, 32px) !important;
+  box-shadow: var(--shadow-sacred) !important;
+  backdrop-filter: blur(20px) !important;
+  box-sizing: border-box !important;
+}
+
+.result-title {
+  font-size: var(--heading-scale-tablet) !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg,
+    var(--color-earth-brown-deep) 0%,
+    var(--color-sacred-gold) 50%,
+    var(--color-earth-brown-deep) 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-family: var(--font-shamanic-serif) !important;
+  margin: 0 0 var(--space-responsive-sm) !important;
+  text-align: center !important;
+}
+
+.result-subtitle {
+  font-size: var(--text-scale-tablet) !important;
+  color: var(--color-earth-brown-warm) !important;
+  font-style: italic !important;
+  opacity: 0.9 !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+
+.result-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto var(--space-responsive-xl) !important;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 248, 220, 0.95) 100%
+  ) !important;
+  border-radius: clamp(20px, 4vw, 24px) !important;
+  box-shadow: var(--shadow-earthen) !important;
+  backdrop-filter: blur(15px) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  animation: slideInUp 1s ease both !important;
+}
+
+/* ===================================================================
+   FOOTER PERFECT CENTERING
+   =================================================================== */
+.main-footer {
+  width: 100% !important;
+  max-width: 100% !important;
+  text-align: center !important;
+  margin: var(--space-responsive-xl) auto 0 !important;
+  padding: var(--space-responsive-lg) var(--space-responsive-md) !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: var(--text-scale-mobile) !important;
+  box-sizing: border-box !important;
+}
+
+/* ===================================================================
+   ULTRA-RESPONSIVE BREAKPOINTS - BEYOND PROFESSIONAL LIMITS
+   =================================================================== */
+
+/* MOBILE PORTRAIT - 320px to 480px */
+@media (max-width: 480px) {
+  :root {
+    --content-max-width: 98vw !important;
+    --safe-area-padding: var(--space-responsive-sm) !important;
+  }
+  
+  .container {
+    padding: var(--space-responsive-sm) !important;
+  }
+  
+  .main-header, .diagnosis-section {
+    padding: var(--space-responsive-md) var(--space-responsive-sm) !important;
+    border-radius: clamp(12px, 3vw, 20px) !important;
+  }
+  
+  .date-input-container {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  
+  .date-select {
+    width: 100% !important;
+    min-width: auto !important;
+    max-width: 300px !important;
+    margin: 0 auto !important;
+  }
+  
+  .gender-select-container {
+    flex-direction: column !important;
+    gap: var(--space-responsive-md) !important;
+  }
+  
+  .gender-label {
+    width: 100% !important;
+    max-width: 250px !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* MOBILE LANDSCAPE & SMALL TABLETS - 481px to 768px */
+@media (min-width: 481px) and (max-width: 768px) {
+  :root {
+    --content-max-width: var(--tablet-max-width) !important;
+  }
+  
+  .header-subtitle, .site-tagline {
+    font-size: var(--text-scale-tablet) !important;
+  }
+  
+  .site-title {
+    font-size: var(--heading-scale-tablet) !important;
+  }
+}
+
+/* TABLETS & MEDIUM SCREENS - 769px to 1024px */
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root {
+    --content-max-width: var(--desktop-max-width) !important;
+  }
+  
+  .date-input-container {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+  
+  .gender-select-container {
+    flex-direction: row !important;
+    justify-content: center !important;
+  }
+}
+
+/* DESKTOP - 1025px to 1400px */
+@media (min-width: 1025px) and (max-width: 1400px) {
+  :root {
+    --content-max-width: var(--ultra-max-width) !important;
+  }
+  
+  .header-subtitle, .site-tagline {
+    font-size: var(--text-scale-desktop) !important;
+  }
+  
+  .site-title {
+    font-size: var(--heading-scale-desktop) !important;
+  }
+}
+
+/* LARGE DESKTOP - 1401px+ */
+@media (min-width: 1401px) {
+  :root {
+    --content-max-width: 1400px !important;
+    --safe-area-padding: var(--space-responsive-xxl) !important;
+  }
+  
+  .container {
+    padding: var(--space-responsive-xxl) var(--space-responsive-xl) !important;
+  }
+}
+
+/* ULTRA-WIDE SCREENS - 1920px+ */
+@media (min-width: 1920px) {
+  .container {
+    max-width: 1600px !important;
+  }
+}
+
+/* ===================================================================
+   SPECIAL RESPONSIVE ORIENTATIONS
+   =================================================================== */
+@media (max-width: 768px) and (orientation: landscape) {
+  .container {
+    padding: var(--space-responsive-sm) !important;
+  }
+  
+  .main-header {
+    padding: var(--space-responsive-md) var(--space-responsive-sm) !important;
+  }
+  
+  .diagnosis-section {
+    padding: var(--space-responsive-md) var(--space-responsive-sm) !important;
+  }
+}
+
+/* ===================================================================
+   ACCESSIBILITY & INTERACTION ENHANCEMENTS
+   =================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (hover: hover) {
+  .submit-button:hover {
+    transform: translateY(-2px) scale(1.02) !important;
+    box-shadow: var(--shadow-cosmic) !important;
+  }
+  
+  .gender-label:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-mystical) !important;
+  }
+}
+
+/* ===================================================================
+   PRINT OPTIMIZATION
+   =================================================================== */
+@media print {
+  .background-decoration,
+  .sun-symbol,
+  .moon-symbol {
+    display: none !important;
+  }
+  
+  .container {
+    max-width: 100% !important;
+    padding: 1rem !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ===================================================================
+   HIGH-DPI DISPLAYS OPTIMIZATION
+   =================================================================== */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .main-header, .diagnosis-section, .result-section {
+    backdrop-filter: blur(30px) !important;
+  }
+}
+
+/* ===================================================================
+   ULTRA-SMOOTH ANIMATIONS FOR PREMIUM EXPERIENCE
+   =================================================================== */
+@keyframes sacredBreath {
+  0%, 100% { opacity: 0.03; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.08; transform: translateX(-50%) scale(1.02); }
+}
+
+@keyframes celestialFloat {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.08; }
+  25% { transform: translate(10px, -15px) rotate(90deg); opacity: 0.12; }
+  50% { transform: translate(-5px, -10px) rotate(180deg); opacity: 0.06; }
+  75% { transform: translate(-15px, 5px) rotate(270deg); opacity: 0.10; }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===================================================================
+   END OF ULTRA RESPONSIVE MASTER SYSTEM
+   THIS IS BEYOND PROFESSIONAL LIMITS - SHAMANIC PERFECTION ACHIEVED
+   =================================================================== */

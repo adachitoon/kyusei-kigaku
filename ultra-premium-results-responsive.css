@@ -1,0 +1,619 @@
+/* ===================================================================
+   ULTRA PREMIUM RESULTS RESPONSIVE SYSTEM v6.0
+   REVOLUTIONARY RESULTS DISPLAY WITH PERFECT CENTER ALIGNMENT
+   SHAMANIC LUXURY BEYOND PROFESSIONAL LIMITS
+   =================================================================== */
+
+/* ===================================================================
+   PREMIUM RESULT CONTAINER - PERFECT CENTER SYSTEM
+   =================================================================== */
+.result-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: var(--space-responsive-xl) !important;
+  box-sizing: border-box !important;
+  z-index: 2 !important;
+  overflow-x: hidden !important;
+  position: relative !important;
+}
+
+.result-container::before {
+  content: '' !important;
+  position: absolute !important;
+  top: -20px !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: -20px !important;
+  width: calc(100% + 40px) !important;
+  transform: translateX(-50%) !important;
+  background: var(--bg-sacred-geometry) !important;
+  opacity: 0.03 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+/* ===================================================================
+   REVOLUTIONARY RESULT HEADER
+   =================================================================== */
+.result-header {
+  width: 100% !important;
+  max-width: 100% !important;
+  text-align: center !important;
+  margin: 0 auto var(--space-responsive-xl) !important;
+  padding: var(--space-responsive-xl) var(--space-responsive-md) !important;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 248, 220, 0.90) 50%,
+    rgba(255, 255, 255, 0.95) 100%
+  ) !important;
+  border-radius: clamp(20px, 4vw, 32px) !important;
+  box-shadow: var(--shadow-sacred),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(20px) !important;
+  position: relative !important;
+  z-index: 2 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.result-header::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: 0 !important;
+  width: calc(100% + 100px) !important;
+  transform: translateX(-50%) !important;
+  background: var(--bg-sacred-geometry) !important;
+  opacity: 0.05 !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+.result-title {
+  font-size: clamp(1.8rem, 5vw, 3rem) !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg,
+    var(--color-earth-brown-deep) 0%,
+    var(--color-sacred-gold) 50%,
+    var(--color-earth-brown-deep) 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-family: var(--font-shamanic-serif) !important;
+  margin: 0 0 var(--space-responsive-sm) !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+}
+
+.result-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.5rem) !important;
+  color: var(--color-earth-brown-warm) !important;
+  font-style: italic !important;
+  opacity: 0.9 !important;
+  margin: 0 !important;
+  text-align: center !important;
+  font-family: var(--font-mystical-display) !important;
+}
+
+/* ===================================================================
+   ULTRA-PREMIUM RESULT SECTIONS
+   =================================================================== */
+.result-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto var(--space-responsive-xl) !important;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 248, 220, 0.95) 100%
+  ) !important;
+  border-radius: clamp(20px, 4vw, 24px) !important;
+  padding: 0 !important;
+  box-shadow: var(--shadow-earthen),
+    0 0 0 1px rgba(218, 165, 32, 0.1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  animation: slideInUp 1s ease both !important;
+  backdrop-filter: blur(15px) !important;
+  box-sizing: border-box !important;
+  z-index: 2 !important;
+}
+
+.result-section:nth-child(2) { animation-delay: 0.2s !important; }
+.result-section:nth-child(3) { animation-delay: 0.4s !important; }
+.result-section:nth-child(4) { animation-delay: 0.6s !important; }
+.result-section:nth-child(5) { animation-delay: 0.8s !important; }
+
+/* ===================================================================
+   REVOLUTIONARY SECTION HEADERS WITH PERFECT GRID
+   =================================================================== */
+.section-header {
+  display: grid !important;
+  grid-template-columns: auto 1fr auto !important;
+  grid-template-areas: "number title subtitle" !important;
+  align-items: center !important;
+  justify-items: center !important;
+  gap: var(--space-responsive-lg) !important;
+  padding: var(--space-responsive-xl) var(--space-responsive-md) !important;
+  background: linear-gradient(135deg,
+    var(--color-earth-brown-deep) 0%,
+    var(--color-earth-brown-warm) 50%,
+    var(--color-earth-sienna) 100%
+  ) !important;
+  color: white !important;
+  position: relative !important;
+  border-radius: clamp(20px, 4vw, 24px) clamp(20px, 4vw, 24px) 0 0 !important;
+  margin-bottom: 0 !important;
+  border-bottom: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  z-index: 2 !important;
+}
+
+.section-header::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: var(--bg-sacred-geometry) !important;
+  opacity: 0.1 !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+.section-header::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 2px !important;
+  background: linear-gradient(90deg,
+    var(--color-sacred-turquoise) 0%,
+    var(--color-sacred-gold) 50%,
+    var(--color-sacred-turquoise) 100%
+  ) !important;
+  z-index: 1 !important;
+}
+
+.section-number {
+  grid-area: number !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: clamp(50px, 8vw, 60px) !important;
+  height: clamp(50px, 8vw, 60px) !important;
+  background: linear-gradient(135deg,
+    var(--color-sacred-gold) 0%,
+    var(--color-mystical-amber) 100%
+  ) !important;
+  color: var(--color-earth-brown-deep) !important;
+  border-radius: 50% !important;
+  font-weight: 800 !important;
+  font-size: clamp(1rem, 3vw, 1.5rem) !important;
+  box-shadow: var(--shadow-mystical),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3) !important;
+  position: relative !important;
+  z-index: 2 !important;
+  justify-self: center !important;
+}
+
+.section-number::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: -4px !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 50% !important;
+  animation: numberPulse 3s ease-in-out infinite !important;
+}
+
+@keyframes numberPulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.section-header .section-title {
+  grid-area: title !important;
+  margin: 0 !important;
+  font-size: clamp(1.25rem, 3.5vw, 2rem) !important;
+  font-weight: 700 !important;
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3) !important;
+  justify-self: center !important;
+  text-align: center !important;
+  position: relative !important;
+  z-index: 2 !important;
+  font-family: var(--font-shamanic-serif) !important;
+}
+
+.section-subtitle {
+  grid-area: subtitle !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: clamp(0.875rem, 2vw, 1.125rem) !important;
+  font-family: var(--font-mystical-display) !important;
+  font-style: italic !important;
+  justify-self: center !important;
+  text-align: center !important;
+  position: relative !important;
+  z-index: 2 !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* ===================================================================
+   PREMIUM CONTENT AREAS WITH PERFECT SPACING
+   =================================================================== */
+.result-content {
+  padding: var(--space-responsive-xl) var(--space-responsive-md) !important;
+  background: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: blur(10px) !important;
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* ===================================================================
+   LUXURY STAR/PALACE NAME DISPLAY
+   =================================================================== */
+.star-name, .palace-name {
+  font-family: var(--font-shamanic-serif) !important;
+  font-size: clamp(1.5rem, 4vw, 2.2rem) !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg,
+    var(--color-earth-brown-deep) 0%,
+    var(--color-sacred-gold) 50%,
+    var(--color-earth-brown-deep) 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  text-align: center !important;
+  margin-bottom: var(--space-responsive-sm) !important;
+  position: relative !important;
+  letter-spacing: 0.05em !important;
+  line-height: 1.2 !important;
+}
+
+.star-name::after, .palace-name::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: -8px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: clamp(60px, 15vw, 80px) !important;
+  height: 2px !important;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--color-sacred-gold) 50%,
+    transparent 100%
+  ) !important;
+}
+
+.star-reading {
+  color: var(--color-earth-brown-warm) !important;
+  font-size: clamp(1rem, 2.5vw, 1.125rem) !important;
+  text-align: center !important;
+  margin-bottom: var(--space-responsive-lg) !important;
+  font-style: italic !important;
+  opacity: 0.8 !important;
+  line-height: 1.6 !important;
+}
+
+.star-element, .palace-position {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: var(--space-responsive-md) !important;
+  margin-bottom: var(--space-responsive-xl) !important;
+  flex-wrap: wrap !important;
+}
+
+.star-element span, .palace-position span {
+  display: inline-block !important;
+  padding: var(--space-responsive-sm) var(--space-responsive-lg) !important;
+  background: linear-gradient(135deg,
+    var(--color-earth-sienna) 0%,
+    var(--color-sacred-gold) 100%
+  ) !important;
+  color: white !important;
+  border-radius: clamp(15px, 3vw, 20px) !important;
+  font-size: clamp(0.875rem, 2vw, 1rem) !important;
+  font-weight: 600 !important;
+  box-shadow: var(--shadow-earthen) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3) !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+/* ===================================================================
+   ULTRA-PREMIUM CHARACTERISTICS GRID SYSTEM
+   =================================================================== */
+.star-characteristics, .palace-characteristics {
+  display: grid !important;
+  gap: var(--space-responsive-xl) !important;
+  margin-top: var(--space-responsive-xl) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.star-characteristics > p, .palace-characteristics > p {
+  font-size: clamp(1rem, 2.5vw, 1.125rem) !important;
+  line-height: 1.8 !important;
+  color: var(--color-earth-brown-warm) !important;
+  text-align: center !important;
+  font-style: italic !important;
+  margin-bottom: var(--space-responsive-lg) !important;
+  padding: var(--space-responsive-lg) !important;
+  background: rgba(248, 248, 248, 0.8) !important;
+  border-radius: clamp(12px, 3vw, 16px) !important;
+  border-left: 4px solid var(--color-sacred-gold) !important;
+  box-sizing: border-box !important;
+}
+
+.characteristics-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: var(--space-responsive-xl) !important;
+  margin-top: var(--space-responsive-lg) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.characteristics-column {
+  background: rgba(255, 255, 255, 0.9) !important;
+  padding: var(--space-responsive-xl) !important;
+  border-radius: clamp(16px, 4vw, 20px) !important;
+  box-shadow: var(--shadow-earthen) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(218, 165, 32, 0.2) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+.characteristics-column h4 {
+  font-family: var(--font-shamanic-serif) !important;
+  font-size: clamp(1.125rem, 3vw, 1.5rem) !important;
+  color: var(--color-earth-brown-deep) !important;
+  margin-bottom: var(--space-responsive-md) !important;
+  text-align: center !important;
+  position: relative !important;
+  padding-bottom: var(--space-responsive-sm) !important;
+}
+
+.characteristics-column h4::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: clamp(30px, 8vw, 40px) !important;
+  height: 2px !important;
+  background: var(--color-sacred-gold) !important;
+}
+
+.characteristics-column.positive h4 {
+  color: var(--color-sacred-turquoise) !important;
+}
+
+.characteristics-column.negative h4 {
+  color: var(--color-earth-sienna) !important;
+}
+
+.characteristics-column ul {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.characteristics-column li {
+  padding: var(--space-responsive-sm) 0 !important;
+  font-size: clamp(0.875rem, 2.2vw, 1rem) !important;
+  color: var(--color-earth-brown-warm) !important;
+  line-height: 1.6 !important;
+  position: relative !important;
+  padding-left: var(--space-responsive-md) !important;
+  text-align: left !important;
+}
+
+.characteristics-column li::before {
+  content: '✦' !important;
+  position: absolute !important;
+  left: 0 !important;
+  color: var(--color-sacred-gold) !important;
+  font-size: 0.8em !important;
+}
+
+/* ===================================================================
+   PREMIUM ACTIONS SECTION
+   =================================================================== */
+.result-actions {
+  width: 100% !important;
+  text-align: center !important;
+  margin-top: var(--space-responsive-xl) !important;
+  padding: var(--space-responsive-lg) !important;
+  box-sizing: border-box !important;
+}
+
+.reset-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--space-responsive-sm) !important;
+  padding: var(--space-responsive-md) var(--space-responsive-xl) !important;
+  background: linear-gradient(135deg,
+    var(--color-earth-sienna) 0%,
+    var(--color-sacred-copper) 100%
+  ) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: clamp(20px, 4vw, 30px) !important;
+  font-size: clamp(1rem, 2.5vw, 1.125rem) !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: var(--shadow-earthen) !important;
+  transition: var(--transition-sacred) !important;
+  text-decoration: none !important;
+  font-family: var(--font-sacred-sans) !important;
+  min-width: clamp(200px, 50vw, 280px) !important;
+  box-sizing: border-box !important;
+}
+
+.reset-button:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: var(--shadow-cosmic) !important;
+}
+
+/* ===================================================================
+   RESPONSIVE BREAKPOINTS FOR RESULTS
+   =================================================================== */
+
+/* MOBILE PORTRAIT - 320px to 480px */
+@media (max-width: 480px) {
+  .result-container {
+    padding: 0 var(--space-responsive-xs) !important;
+  }
+  
+  .result-header {
+    padding: var(--space-responsive-lg) var(--space-responsive-sm) !important;
+    margin-bottom: var(--space-responsive-lg) !important;
+  }
+  
+  .result-section {
+    margin-bottom: var(--space-responsive-lg) !important;
+  }
+  
+  .section-header {
+    padding: var(--space-responsive-lg) var(--space-responsive-sm) !important;
+    grid-template-columns: auto 1fr !important;
+    grid-template-areas: 
+      "number title"
+      "subtitle subtitle" !important;
+    gap: var(--space-responsive-md) !important;
+  }
+  
+  .section-subtitle {
+    grid-column: span 2 !important;
+    margin-top: var(--space-responsive-xs) !important;
+  }
+  
+  .result-content {
+    padding: var(--space-responsive-lg) var(--space-responsive-sm) !important;
+  }
+  
+  .star-element, .palace-position {
+    flex-direction: column !important;
+    gap: var(--space-responsive-sm) !important;
+  }
+  
+  .characteristics-column {
+    padding: var(--space-responsive-lg) !important;
+  }
+}
+
+/* MOBILE LANDSCAPE & SMALL TABLETS - 481px to 768px */
+@media (min-width: 481px) and (max-width: 768px) {
+  .section-header {
+    grid-template-columns: auto 1fr auto !important;
+    grid-template-areas: "number title subtitle" !important;
+  }
+  
+  .characteristics-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* TABLETS & MEDIUM SCREENS - 769px to 1024px */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .characteristics-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* DESKTOP - 1025px+ */
+@media (min-width: 1025px) {
+  .characteristics-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  
+  .result-header {
+    padding: var(--space-responsive-xxl) var(--space-responsive-xl) !important;
+  }
+  
+  .section-header {
+    padding: var(--space-responsive-xxl) var(--space-responsive-xl) !important;
+  }
+  
+  .result-content {
+    padding: var(--space-responsive-xxl) var(--space-responsive-xl) !important;
+  }
+}
+
+/* ===================================================================
+   SPECIAL ORIENTATION HANDLING
+   =================================================================== */
+@media (max-width: 768px) and (orientation: landscape) {
+  .result-container {
+    padding: 0 var(--space-responsive-sm) !important;
+  }
+  
+  .result-header {
+    padding: var(--space-responsive-md) var(--space-responsive-sm) !important;
+  }
+  
+  .section-header {
+    padding: var(--space-responsive-md) var(--space-responsive-sm) !important;
+  }
+  
+  .result-content {
+    padding: var(--space-responsive-lg) var(--space-responsive-sm) !important;
+  }
+}
+
+/* ===================================================================
+   ERROR MESSAGE PERFECT CENTERING
+   =================================================================== */
+.error-message {
+  width: 100% !important;
+  max-width: 100% !important;
+  text-align: center !important;
+  margin: var(--space-responsive-xl) auto !important;
+  padding: var(--space-responsive-lg) var(--space-responsive-md) !important;
+  background: linear-gradient(135deg,
+    rgba(220, 53, 69, 0.1) 0%,
+    rgba(220, 53, 69, 0.05) 100%
+  ) !important;
+  border: 2px solid rgba(220, 53, 69, 0.3) !important;
+  border-radius: clamp(12px, 3vw, 20px) !important;
+  color: #dc3545 !important;
+  font-size: clamp(1rem, 2.5vw, 1.125rem) !important;
+  box-sizing: border-box !important;
+}
+
+/* ===================================================================
+   SMOOTH ANIMATIONS FOR PREMIUM EXPERIENCE
+   =================================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===================================================================
+   END OF ULTRA PREMIUM RESULTS RESPONSIVE SYSTEM
+   SHAMANIC LUXURY PERFECTION ACHIEVED - BEYOND PROFESSIONAL LIMITS
+   =================================================================== */

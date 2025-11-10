@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="干支九星術による本命星・月命星・傾斜宮を算出し、あなたの魂に沿った働き方とデザインを診断します">
+    <meta name="keywords" content="干支九星術,宿命ワークス,本命星,月命星,傾斜宮,性格診断,スピリチュアル">
+    <title>宿命ワークス - 干支九星術診断</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23DAA520%22/><text x=%2250%22 y=%2260%22 font-family=%22serif%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%238B4513%22>宿</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style-v2.css">
+    <link rel="stylesheet" href="premium-results.css">
+    <link rel="stylesheet" href="responsive-fix.css">
+</head>
+<body>
+    <!-- 背景装飾 -->
+    <div class="background-decoration">
+        <div class="sun-symbol"></div>
+        <div class="moon-symbol"></div>
+    </div>
+    
+    <div class="container">
+        <!-- ヘッダー -->
+        <header class="main-header">
+            <div class="header-subtitle">Shamanic Introductory</div>
+            <h1 class="site-title">宿命ワークス</h1>
+            <p class="site-tagline">〜魂に沿った働き方をデザインする〜</p>
+        </header>
+
+        <main>
+            <!-- 診断フォームセクション -->
+            <section class="diagnosis-section">
+                <h2 class="section-title">干支九星術診断</h2>
+                <p class="section-description">あなたの生年月日と性別から、本命星・月命星・傾斜宮を算出し、<br>魂の設計図を読み解きます</p>
+                
+                <form id="eto-kyusei-form" class="diagnosis-form">
+                    <!-- 生年月日入力 -->
+                    <div class="form-group birthdate-group">
+                        <label class="form-label">生年月日</label>
+                        <div class="date-input-container">
+                            <select id="birth-year" name="birth-year" class="date-select year-select" required>
+                                <option value="">年</option>
+                            </select>
+                            <span class="date-separator">年</span>
+                            
+                            <select id="birth-month" name="birth-month" class="date-select month-select" required>
+                                <option value="">月</option>
+                            </select>
+                            <span class="date-separator">月</span>
+                            
+                            <select id="birth-day" name="birth-day" class="date-select day-select" required>
+                                <option value="">日</option>
+                            </select>
+                            <span class="date-separator">日</span>
+                        </div>
+                    </div>
+
+                    <!-- 性別選択 -->
+                    <div class="form-group gender-group">
+                        <label class="form-label">性別</label>
+                        <div class="gender-select-container">
+                            <input type="radio" id="gender-male" name="gender" value="男性" class="gender-radio" required>
+                            <label for="gender-male" class="gender-label">
+                                <span class="gender-icon">♂</span>
+                                <span class="gender-text">男性</span>
+                            </label>
+                            
+                            <input type="radio" id="gender-female" name="gender" value="女性" class="gender-radio" required>
+                            <label for="gender-female" class="gender-label">
+                                <span class="gender-icon">♀</span>
+                                <span class="gender-text">女性</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        <span class="button-text">診断を開始する</span>
+                        <span class="button-decoration">✦</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- 診断結果セクション -->
+            <div id="result" class="result-container" style="display: none;">
+                <div class="result-header">
+                    <h2 class="result-title">診断結果</h2>
+                    <p class="result-subtitle">あなたの宿命が明らかになりました</p>
+                </div>
+                
+                <!-- 本命星 -->
+                <div class="result-section honmei-section">
+                    <div class="section-header">
+                        <span class="section-number">01</span>
+                        <h3 class="section-title">本命星</h3>
+                        <span class="section-subtitle">〜生まれ持った基本的な性質〜</span>
+                    </div>
+                    <div id="honmei-result" class="result-content">
+                        <div class="star-name"></div>
+                        <div class="star-reading"></div>
+                        <div class="star-element"></div>
+                        <div class="star-characteristics"></div>
+                    </div>
+                </div>
+
+                <!-- 月命星 -->
+                <div class="result-section getsumei-section">
+                    <div class="section-header">
+                        <span class="section-number">02</span>
+                        <h3 class="section-title">月命星</h3>
+                        <span class="section-subtitle">〜幼少期から青年期の性質〜</span>
+                    </div>
+                    <div id="getsumei-result" class="result-content">
+                        <div class="star-name"></div>
+                        <div class="star-reading"></div>
+                        <div class="star-element"></div>
+                        <div class="star-characteristics"></div>
+                    </div>
+                </div>
+
+                <!-- 傾斜宮 -->
+                <div class="result-section keisha-section">
+                    <div class="section-header">
+                        <span class="section-number">03</span>
+                        <h3 class="section-title">傾斜宮</h3>
+                        <span class="section-subtitle">〜魂の本質と人生の方向性〜</span>
+                    </div>
+                    <div id="keisha-result" class="result-content">
+                        <div class="palace-name"></div>
+                        <div class="palace-position"></div>
+                        <div class="palace-characteristics"></div>
+                    </div>
+                </div>
+
+                <!-- 総合診断 -->
+                <div class="result-section diagnosis-section">
+                    <div class="section-header">
+                        <span class="section-number">04</span>
+                        <h3 class="section-title">総合診断</h3>
+                        <span class="section-subtitle">〜あなたの宿命と使命〜</span>
+                    </div>
+                    <div id="diagnosis-result" class="result-content">
+                        <div class="diagnosis-text"></div>
+                    </div>
+                </div>
+                
+                <!-- 再診断ボタン -->
+                <div class="result-actions">
+                    <button type="button" class="reset-button" onclick="resetDiagnosis()">
+                        <span class="button-text">もう一度診断する</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="error" class="error-message" style="display: none;"></div>
+        </main>
+        
+        <!-- フッター -->
+        <footer class="main-footer">
+            <p class="copyright">© 2024 宿命ワークス - Shamanic Works</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="enhanced-input.js"></script>
+    <script src="sacred-animations.js"></script>
+</body>
+</html>

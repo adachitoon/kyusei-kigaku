@@ -1,0 +1,808 @@
+/* ===================================================================
+   宿命ワークス - 干支九星術診断サイト
+   Professional Design System v2.0
+   =================================================================== */
+
+/* ===================================================================
+   CSS変数定義 - Design Tokens
+   =================================================================== */
+:root {
+  /* カラーパレット - PDFデザインから抽出 */
+  --color-primary-brown: #B8860B;
+  --color-primary-brown-dark: #8B4513;
+  --color-primary-turquoise: #40E0D0;
+  --color-primary-green: #7CB342;
+  --color-accent-gold: #DAA520;
+  --color-accent-coral: #CD853F;
+  
+  /* 背景色 */
+  --color-bg-cream: #FFFEF7;
+  --color-bg-cream-light: #FFF8DC;
+  --color-bg-brown-gradient: linear-gradient(135deg, #B8860B 0%, #8B4513 100%);
+  --color-bg-texture: linear-gradient(180deg, rgba(184,134,11,0.05) 0%, rgba(139,69,19,0.08) 100%);
+  
+  /* テキスト色 */
+  --color-text-primary: #2C1810;
+  --color-text-secondary: #5D4037;
+  --color-text-light: #FFFFFF;
+  --color-text-muted: #8D6E63;
+  
+  /* フォントファミリー */
+  --font-serif-jp: 'Noto Serif JP', 'Yu Mincho', serif;
+  --font-sans-jp: 'Noto Sans JP', 'Yu Gothic', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  
+  /* フォントサイズ */
+  --font-size-xxxl: clamp(2.5rem, 5vw, 3.5rem);
+  --font-size-xxl: clamp(2rem, 4vw, 2.75rem);
+  --font-size-xl: clamp(1.75rem, 3vw, 2.25rem);
+  --font-size-lg: clamp(1.5rem, 2.5vw, 1.875rem);
+  --font-size-md: clamp(1.25rem, 2vw, 1.5rem);
+  --font-size-base: 1rem;
+  --font-size-sm: 0.875rem;
+  --font-size-xs: 0.75rem;
+  
+  /* スペーシング */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 0.75rem;
+  --spacing-lg: 1rem;
+  --spacing-xl: 1.5rem;
+  --spacing-2xl: 2rem;
+  --spacing-3xl: 3rem;
+  --spacing-4xl: 4rem;
+  --spacing-5xl: 5rem;
+  
+  /* ボーダー半径 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  
+  /* シャドウ */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.16);
+  
+  /* トランジション */
+  --transition-fast: 200ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+}
+
+/* ===================================================================
+   グローバルスタイル
+   =================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans-jp);
+  color: var(--color-text-primary);
+  background: var(--color-bg-cream);
+  line-height: 1.7;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===================================================================
+   背景装飾
+   =================================================================== */
+.background-decoration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--color-bg-texture);
+}
+
+.sun-symbol {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 120px;
+  height: 120px;
+  opacity: 0.1;
+  background: radial-gradient(circle, var(--color-accent-gold) 30%, transparent 30%);
+  animation: rotate 60s linear infinite;
+}
+
+.sun-symbol::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 10deg,
+    var(--color-accent-gold) 20deg,
+    transparent 30deg,
+    var(--color-accent-gold) 40deg,
+    transparent 50deg,
+    var(--color-accent-gold) 60deg,
+    transparent 70deg,
+    var(--color-accent-gold) 80deg,
+    transparent 90deg
+  );
+  animation: rotate 120s linear infinite reverse;
+}
+
+.moon-symbol {
+  position: absolute;
+  bottom: 15%;
+  left: 8%;
+  width: 100px;
+  height: 100px;
+  opacity: 0.08;
+  background: var(--color-primary-turquoise);
+  border-radius: 50%;
+  box-shadow: 20px -20px 0 -10px var(--color-primary-turquoise);
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* ===================================================================
+   コンテナ
+   =================================================================== */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-2xl);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===================================================================
+   ヘッダー
+   =================================================================== */
+.main-header {
+  text-align: center;
+  padding: var(--spacing-4xl) 0;
+  background: var(--color-bg-brown-gradient);
+  background-size: 200% 200%;
+  animation: gradientShift 15s ease infinite;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--spacing-3xl);
+}
+
+.main-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></svg>');
+  background-size: 100px 100px;
+  animation: float 20s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.header-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--color-text-light);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.2em;
+  opacity: 0.9;
+  animation: fadeInDown 1s ease;
+}
+
+.site-title {
+  font-family: var(--font-serif-jp);
+  font-size: var(--font-size-xxxl);
+  font-weight: 700;
+  color: var(--color-text-light);
+  margin: var(--spacing-lg) 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  animation: fadeInUp 1s ease 0.2s both;
+  position: relative;
+}
+
+.site-title::after {
+  content: '✦';
+  position: absolute;
+  top: -20px;
+  right: -30px;
+  font-size: 1.5rem;
+  color: var(--color-primary-turquoise);
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.site-tagline {
+  font-family: var(--font-sans-jp);
+  color: var(--color-text-light);
+  font-size: var(--font-size-base);
+  opacity: 0.95;
+  animation: fadeInUp 1s ease 0.4s both;
+}
+
+/* ===================================================================
+   診断セクション
+   =================================================================== */
+.diagnosis-section {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-3xl);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: var(--spacing-3xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.diagnosis-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    var(--color-primary-turquoise) 0%,
+    var(--color-primary-green) 50%,
+    var(--color-accent-gold) 100%
+  );
+}
+
+.section-title {
+  font-family: var(--font-serif-jp);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  display: inline-block;
+}
+
+.section-description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-2xl);
+}
+
+/* ===================================================================
+   フォーム
+   =================================================================== */
+.diagnosis-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-base);
+  position: relative;
+  padding-left: var(--spacing-xl);
+}
+
+.form-label::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary-green);
+}
+
+/* 生年月日入力 */
+.date-input-container {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.date-select {
+  flex: 1;
+  min-width: 80px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 2px solid var(--color-primary-brown);
+  border-radius: var(--radius-md);
+  background: white;
+  font-size: var(--font-size-base);
+  font-family: var(--font-sans-jp);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23B8860B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%3e%3cpolyline points="6 9 12 15 18 9"%3e%3c/polyline%3e%3c/svg%3e');
+  background-repeat: no-repeat;
+  background-position: right var(--spacing-sm) center;
+  background-size: 20px;
+  padding-right: var(--spacing-3xl);
+}
+
+.date-select:hover {
+  border-color: var(--color-primary-turquoise);
+  box-shadow: var(--shadow-md);
+}
+
+.date-select:focus {
+  outline: none;
+  border-color: var(--color-primary-turquoise);
+  box-shadow: 0 0 0 3px rgba(64, 224, 208, 0.2);
+}
+
+.year-select {
+  min-width: 110px;
+  max-width: 130px;
+}
+
+.month-select {
+  min-width: 80px;
+  max-width: 100px;
+}
+
+.day-select {
+  min-width: 80px;
+  max-width: 100px;
+}
+
+.date-separator {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  padding: 0 var(--spacing-xs);
+}
+
+/* 性別選択 */
+.gender-select-container {
+  display: flex;
+  gap: var(--spacing-xl);
+  justify-content: center;
+}
+
+.gender-radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.gender-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-xl) var(--spacing-3xl);
+  border: 2px solid var(--color-primary-brown);
+  border-radius: var(--radius-lg);
+  background: white;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  min-width: 120px;
+}
+
+.gender-label:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-turquoise);
+}
+
+.gender-radio:checked + .gender-label {
+  background: var(--color-bg-brown-gradient);
+  color: white;
+  border-color: transparent;
+  box-shadow: var(--shadow-lg);
+}
+
+.gender-icon {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--spacing-sm);
+}
+
+.gender-text {
+  font-weight: 600;
+  font-size: var(--font-size-base);
+}
+
+/* 送信ボタン */
+.submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  background: var(--color-bg-brown-gradient);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  font-family: var(--font-sans-jp);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+  margin-top: var(--spacing-3xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+}
+
+.submit-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
+.button-decoration {
+  font-size: var(--font-size-lg);
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+/* ===================================================================
+   診断結果
+   =================================================================== */
+.result-container {
+  animation: fadeIn 0.6s ease;
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: var(--spacing-3xl);
+  padding: var(--spacing-2xl);
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.result-title {
+  font-family: var(--font-serif-jp);
+  font-size: var(--font-size-xxl);
+  color: var(--color-primary-brown);
+  margin-bottom: var(--spacing-md);
+}
+
+.result-subtitle {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+}
+
+.result-section {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-2xl);
+  margin-bottom: var(--spacing-2xl);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  animation: slideInUp 0.6s ease both;
+}
+
+.result-section:nth-child(2) { animation-delay: 0.1s; }
+.result-section:nth-child(3) { animation-delay: 0.2s; }
+.result-section:nth-child(4) { animation-delay: 0.3s; }
+.result-section:nth-child(5) { animation-delay: 0.4s; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 2px solid var(--color-bg-cream);
+}
+
+.section-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--color-primary-green);
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+.section-header .section-title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.result-content {
+  padding: var(--spacing-lg);
+}
+
+.star-name, .palace-name {
+  font-family: var(--font-serif-jp);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-primary-brown);
+  margin-bottom: var(--spacing-sm);
+}
+
+.star-reading {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+.star-element, .palace-position {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-lg);
+  background: var(--color-bg-cream);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+.star-characteristics, .palace-characteristics, .diagnosis-text {
+  line-height: 1.8;
+  color: var(--color-text-primary);
+}
+
+.star-characteristics ul, .palace-characteristics ul {
+  list-style: none;
+  padding: 0;
+}
+
+.star-characteristics li, .palace-characteristics li {
+  position: relative;
+  padding-left: var(--spacing-xl);
+  margin-bottom: var(--spacing-md);
+}
+
+.star-characteristics li::before, .palace-characteristics li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary-turquoise);
+}
+
+/* リセットボタン */
+.result-actions {
+  text-align: center;
+  margin-top: var(--spacing-3xl);
+}
+
+.reset-button {
+  padding: var(--spacing-md) var(--spacing-2xl);
+  background: transparent;
+  color: var(--color-primary-brown);
+  border: 2px solid var(--color-primary-brown);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.reset-button:hover {
+  background: var(--color-primary-brown);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ===================================================================
+   エラーメッセージ
+   =================================================================== */
+.error-message {
+  background: #FFF3E0;
+  border: 2px solid #FF6B6B;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  color: #D32F2F;
+  text-align: center;
+  margin-top: var(--spacing-xl);
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* ===================================================================
+   フッター
+   =================================================================== */
+.main-footer {
+  text-align: center;
+  padding: var(--spacing-2xl) 0;
+  margin-top: auto;
+  border-top: 1px solid rgba(184, 134, 11, 0.2);
+}
+
+.copyright {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* ===================================================================
+   アニメーション
+   =================================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===================================================================
+   レスポンシブデザイン
+   =================================================================== */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--spacing-lg);
+  }
+  
+  .main-header {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+  
+  .diagnosis-section {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+  
+  .date-input-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .date-select {
+    width: 100%;
+  }
+  
+  .gender-select-container {
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+  
+  .gender-label {
+    width: 100%;
+  }
+  
+  .section-header {
+    flex-wrap: wrap;
+  }
+  
+  .section-subtitle {
+    width: 100%;
+    margin-top: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    font-size: 14px;
+  }
+  
+  .site-title::after {
+    display: none;
+  }
+  
+  .sun-symbol, .moon-symbol {
+    display: none;
+  }
+}
+
+/* ===================================================================
+   プリント対応
+   =================================================================== */
+@media print {
+  .background-decoration,
+  .submit-button,
+  .reset-button {
+    display: none;
+  }
+  
+  .main-header {
+    background: none;
+    color: var(--color-text-primary);
+    box-shadow: none;
+  }
+  
+  .site-title,
+  .site-tagline,
+  .header-subtitle {
+    color: var(--color-text-primary);
+  }
+  
+  .result-section {
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
