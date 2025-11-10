@@ -223,9 +223,9 @@ const HONMEI_TABLE = {
 };
 
 const GETSUMEI_TABLE = {
-    A: { 1: 9, 2: 8, 3: 7, 4: 6, 5: 5, 6: 4, 7: 3, 8: 2, 9: 1, 10: 9, 11: 8, 12: 6 },
-    B: { 1: 3, 2: 2, 3: 1, 4: 9, 5: 8, 6: 7, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1 },
-    C: { 1: 6, 2: 5, 3: 4, 4: 3, 5: 2, 6: 1, 7: 9, 8: 8, 9: 7, 10: 6, 11: 5, 12: 3 }
+    A: { 1: 8, 2: 7, 3: 6, 4: 5, 5: 4, 6: 3, 7: 2, 8: 1, 9: 9, 10: 8, 11: 7, 12: 9 },
+    B: { 1: 2, 2: 1, 3: 9, 4: 8, 5: 7, 6: 6, 7: 5, 8: 4, 9: 3, 10: 2, 11: 1, 12: 9 },
+    C: { 1: 5, 2: 4, 3: 3, 4: 2, 5: 1, 6: 9, 7: 8, 8: 7, 9: 6, 10: 5, 11: 4, 12: 6 }
 };
 
 // ===================================================================
@@ -243,26 +243,32 @@ function getHonmeiStar(year, month, day) {
 
 // 節月の判定
 function getSolarMonth(month, day) {
-    // 2月4日頃の立春から新しい年が始まる
-    if (month === 1 || (month === 2 && day < 4)) {
-        return 12; // 前年の12月扱い
+    // 節入り日を考慮した月の判定
+    // 各月の節入り日は概ね4〜8日頃
+    const solarMonthMap = [
+        { month: 1, sekki: 6, solarMonth: 12 },  // 小寒前は前年12月
+        { month: 2, sekki: 4, solarMonth: 1 },   // 立春から1月
+        { month: 3, sekki: 6, solarMonth: 2 },   // 啓蟄から2月
+        { month: 4, sekki: 5, solarMonth: 3 },   // 清明から3月
+        { month: 5, sekki: 5, solarMonth: 4 },   // 立夏から4月
+        { month: 6, sekki: 6, solarMonth: 5 },   // 芒種から5月
+        { month: 7, sekki: 7, solarMonth: 6 },   // 小暑から6月
+        { month: 8, sekki: 8, solarMonth: 7 },   // 立秋から7月
+        { month: 9, sekki: 8, solarMonth: 8 },   // 白露から8月
+        { month: 10, sekki: 8, solarMonth: 9 },  // 寒露から9月
+        { month: 11, sekki: 7, solarMonth: 10 }, // 立冬から10月
+        { month: 12, sekki: 7, solarMonth: 11 }  // 大雪から11月
+    ];
+
+    const entry = solarMonthMap.find(e => e.month === month);
+    if (!entry) return month;
+
+    // 節入り日より前の場合は前月扱い
+    if (day < entry.sekki) {
+        return entry.solarMonth === 1 ? 12 : entry.solarMonth - 1;
     }
-    
-    const SEKKI = {
-        2: 1,   // 立春(2/4頃)から1月
-        3: 2,   // 啓蟄(3/6頃)から2月
-        4: 3,   // 清明(4/5頃)から3月
-        5: 4,   // 立夏(5/5頃)から4月
-        6: 5,   // 芒種(6/6頃)から5月
-        7: 6,   // 小暑(7/7頃)から6月
-        8: 8,   // 立秋(8/7頃)から8月
-        9: 9,   // 白露(9/8頃)から9月
-        10: 10,  // 寒露(10/8頃)から10月
-        11: 11, // 立冬(11/7頃)から11月
-        12: 12  // 大雪(12/7頃)から12月
-    };
-    
-    return SEKKI[month];
+
+    return entry.solarMonth;
 }
 
 // 月命星の算出
@@ -280,25 +286,30 @@ function getGetsumeiStar(honmeiStar, solarMonth) {
 
 // 月盤の生成
 function generateMonthlyChart(centerStar) {
+    // 基本配置(中宮が5の時)
+    // 南東  南   南西
+    // 東   中央  西
+    // 北東  北   北西
     const BASE_CHART = [
-        [4, 9, 2],
-        [3, 5, 7],
-        [8, 1, 6]
+        [4, 9, 2],  // 巽宮(南東), 離宮(南), 坤宮(南西)
+        [3, 5, 7],  // 震宮(東), 中宮, 兌宮(西)
+        [8, 1, 6]   // 艮宮(北東), 坎宮(北), 乾宮(北西)
     ];
-    
+
     const offset = centerStar - 5;
     const chart = [];
-    
+
     for (let i = 0; i < 3; i++) {
         chart[i] = [];
         for (let j = 0; j < 3; j++) {
             let value = BASE_CHART[i][j] + offset;
-            if (value > 9) value -= 9;
-            if (value < 1) value += 9;
+            // 9を超えたら9を引く、1未満なら9を足す
+            while (value > 9) value -= 9;
+            while (value < 1) value += 9;
             chart[i][j] = value;
         }
     }
-    
+
     return chart;
 }
 
