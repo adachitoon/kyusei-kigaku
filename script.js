@@ -374,8 +374,8 @@ function initializeDateSelects() {
         while (yearSelect.children.length > 1) {
             yearSelect.removeChild(yearSelect.lastChild);
         }
-        
-        for (let year = 2024; year >= 1945; year--) {
+
+        for (let year = 1945; year <= 2033; year++) {
             const option = document.createElement('option');
             option.value = year;
             option.textContent = year;
